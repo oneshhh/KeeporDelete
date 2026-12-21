@@ -1,20 +1,26 @@
 # Keep or Delete
 
-**A free, privacy-first Windows and macOS photo and video organizer for quickly sorting large local media libraries, removing unwanted files, grouping photos by people, and reclaiming storage space. Everything runs locally on your computer.**
+Keep or Delete is a free photo and video organizer for Windows and macOS. Sort your library, group photos by person, find duplicates, and reclaim storage space. All media processing runs locally, even when you're offline.
 
-## Download
+## Download Keep or Delete 2.5.7
 
-[**Download Keep or Delete 2.5.5 for Windows**](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.5/Keep-or-Delete-Setup-2.5.5.exe)
+| Platform | Download | Verify |
+| --- | --- | --- |
+| Windows 10 or 11 (x64) | [Windows installer · 421 MB](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-Setup-2.5.7.exe) | [SHA-256](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-Setup-2.5.7.exe.sha256) |
+| macOS on Apple silicon (M-series) | [Mac disk image · 418 MB](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-2.5.7-arm64.dmg) | [SHA-256](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-2.5.7-arm64.dmg.sha256) |
 
-[**Download Keep or Delete 2.5.5 for Apple-silicon Mac**](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.5/Keep-or-Delete-2.5.5-arm64.dmg)
+Both installers are unsigned. The Mac app is not notarized. See the [installation instructions](#install) and [release notes](https://github.com/oneshhh/KeeporDelete/releases/tag/v2.5.7).
 
-**Requirements:** Windows 10/11 (64-bit), or an Apple-silicon Mac (M-series processor).
+**Upgrading from 2.5.5 or earlier?** Download and install 2.5.7 manually once. After that, the app can notify you about new releases.
 
-**Windows SHA-256:** `A567F04F74BFCAE64DCDADC66B7E71693D3F5D433B894CEA31C4D3219C85DFA6`
+## What's new in 2.5.7
 
-**macOS SHA-256:** `c0699d60b1bc3ba9bba3ce27ae363802cf1fc469d5feabfc847c5b31a4e4fe57`
+- **Smaller downloads.** Compared with 2.5.5, the Windows installer is 27 MB smaller and the Mac disk image is 45 MB smaller. The full-precision AuraFace model, both recognition engines, and FFmpeg are still included.
+- **Browse by month.** Drag the scrollbar in People, Duplicates, or Album. Album shows the month and year while you scroll and groups photos under month headings when sorted by date.
+- **Folder icons.** The selected folder has a built-in yellow icon on Windows and a blue one on Mac.
+- **Update notifications.** Choose **Check for Updates** in the footer to see release notes and download the installer for your computer. You can also choose **Remind Me Later** or **Skip This Version**. You decide when to run the installer.
 
-## New in 2.5.5
+## Previous improvements in 2.5.5
 
 - **Large-media cleanup:** Album → Large files finds photos over 10 MB and videos over 100 MB. Select a batch and choose Small, Medium or High Quality; verified smaller replacements keep their aspect ratio and metadata, while recoverable originals move to the Recycle Bin.
 - **One coordinated library scan:** People and duplicate analysis share one pass over new or changed photos. The shared decoder avoids reopening still images, while exact hashing is skipped for files that have no size-compatible duplicate candidate.
@@ -95,14 +101,14 @@ Keep or Delete provides a fast Keep/Delete workflow, a browsable Album, optional
 - Reel-style video browsing.
 - Folder storage, saved storage, and reclaimable-space statistics.
 - Previous/Next for browsing and Undo for correcting decisions, with per-folder resume.
-- Final Trash review before files move to the Windows Recycle Bin.
+- Final Trash review before files move to the Windows Recycle Bin or macOS Trash.
 - No account, subscription, cloud storage, or media upload required.
 
 ## Install
 
 ### Windows
 
-1. Download `Keep-or-Delete-Setup-2.5.5.exe` from the latest release.
+1. Download `Keep-or-Delete-Setup-2.5.7.exe` from the links above.
 2. Open the installer and approve the Windows installation prompt.
 3. Keep the default Program Files location or choose another folder.
 4. Open **Keep or Delete** from the desktop or Start menu.
@@ -113,13 +119,15 @@ To uninstall, open **Windows Settings → Apps → Installed apps**, select **Ke
 
 ### macOS (Apple silicon)
 
-1. Download and open `Keep-or-Delete-2.5.5-arm64.dmg`.
-2. Drag **Keep or Delete** into **Applications**.
-3. Because this build is not notarized, Control-click the app in Applications, choose **Open**, then confirm **Open** on the first launch.
+1. Quit Keep or Delete if it's running. Download and open `Keep-or-Delete-2.5.7-arm64.dmg`.
+2. Drag **Keep or Delete** into **Applications**. Choose **Replace** if you're updating.
+3. Open **Keep or Delete** from Applications. macOS may display a warning because the app is unsigned.
 
 ## Privacy
 
 Photos, videos, face templates, names, and tags remain on your computer. Face grouping is optional and processed locally. Confirmed deletions are moved to the Windows Recycle Bin or macOS Trash so they can still be recovered.
+
+By default, the app checks GitHub for new releases once every 24 hours while in use. GitHub receives a web request that includes your IP address. The check sends no media, folder paths, filenames, or face data. To disable it, choose **Check for Updates** in the footer and clear **Check GitHub for updates automatically once a day**.
 
 ## License
 
