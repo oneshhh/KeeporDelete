@@ -2,18 +2,26 @@
 
 Keep or Delete is a free photo and video organizer for Windows and macOS. Sort your library, group photos by person, find duplicates, and reclaim storage space. All media processing runs locally, even when you're offline.
 
-## Download Keep or Delete 2.5.7
+## Download Keep or Delete 2.5.8
 
 | Platform | Download | Verify |
 | --- | --- | --- |
-| Windows 10 or 11 (x64) | [Windows installer · 421 MB](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-Setup-2.5.7.exe) | [SHA-256](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-Setup-2.5.7.exe.sha256) |
-| macOS on Apple silicon (M-series) | [Mac disk image · 418 MB](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-2.5.7-arm64.dmg) | [SHA-256](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-2.5.7-arm64.dmg.sha256) |
+| Windows 10 or 11 (x64) | [Windows installer · 421 MB](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.8/Keep-or-Delete-Setup-2.5.8.exe) | [SHA-256](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.8/Keep-or-Delete-Setup-2.5.8.exe.sha256) |
+| macOS on Apple silicon (M-series) | [Mac disk image · 418 MB](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.8/Keep-or-Delete-2.5.8-arm64.dmg) | [SHA-256](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.8/Keep-or-Delete-2.5.8-arm64.dmg.sha256) |
 
-Both installers are unsigned. The Mac app is not notarized. If you see a warning, read the [Windows download instructions](#windows) or [Mac troubleshooting steps](#mac-opening-warnings) before proceeding. [Read the release notes](https://github.com/oneshhh/KeeporDelete/releases/tag/v2.5.7).
+Both installers are unsigned. The Mac app is not notarized. If you see a warning, read the [Windows download instructions](#windows) or [Mac troubleshooting steps](#mac-opening-warnings) before proceeding. [Read the release notes](https://github.com/oneshhh/KeeporDelete/releases/tag/v2.5.8).
 
-**Upgrading from 2.5.5 or earlier?** Download and install 2.5.7 manually once. After that, the app can notify you about new releases.
+**Upgrading from 2.5.5 or earlier?** Download and install 2.5.8 manually once. After that, the app can notify you about new releases.
 
-## What's new in 2.5.7
+## What's new in 2.5.8
+
+- **Trash stays out of your way.** Photos and videos moved to Trash disappear immediately from Album and Triage, including when you reopen the folder. Use **Undo** in Triage or restore items in Trash. Files stay in their original folder until you confirm removal.
+- **One Album toolbar.** Selection actions appear beside **Sort**. Choose **Done** to bring back the media and people filters.
+- **Seek in Triage.** Tap or drag the timeline to skip ahead or replay part of a video or Live Photo. The timeline shows the current time and total duration.
+- **Session progress.** When you reopen a folder, a loading screen shows which saved choices and scans the app is restoring.
+- **Faster Trash confirmation.** The app skips redundant file checks. A green check appears when the move to the Windows Recycle Bin or macOS Trash succeeds.
+
+## Previous improvements in 2.5.7
 
 - **Smaller downloads.** Compared with 2.5.5, the Windows installer is 27 MB smaller and the Mac disk image is 45 MB smaller. The full-precision AuraFace model, both recognition engines, and FFmpeg are still included.
 - **Browse by month.** Drag the scrollbar in People, Duplicates, or Album. Album shows the month and year while you scroll and groups photos under month headings when sorted by date.
@@ -110,13 +118,13 @@ Keep or Delete provides a fast Keep/Delete workflow, a browsable Album, optional
 
 Your browser may flag the installer as **uncommonly downloaded**, or Microsoft Defender SmartScreen may show **Windows protected your PC**. This unsigned release can trigger a [reputation warning](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation). That warning alone doesn't mean the file contains malware. Download only from the official release linked above. If your antivirus reports a specific threat, stop and report it.
 
-1. Download `Keep-or-Delete-Setup-2.5.7.exe`. If you saved it to Downloads, you can check the file in PowerShell.
+1. Download `Keep-or-Delete-Setup-2.5.8.exe`. If you saved it to Downloads, you can check the file in PowerShell.
 
    ```powershell
-   (Get-FileHash -Algorithm SHA256 "$HOME\Downloads\Keep-or-Delete-Setup-2.5.7.exe").Hash
+   (Get-FileHash -Algorithm SHA256 "$HOME\Downloads\Keep-or-Delete-Setup-2.5.8.exe").Hash
    ```
 
-   The result should be `D95C46C76A34018B165734EC0539797247B61AC2A58A9012348B20EB16F73515`. A match confirms that your file matches this release. If it differs, delete the download.
+   The result should be `9B1E28EC160A12C9591BB1D694F1EB81069A28D9DB4DB1B614B5126CA541CCC4`. A match confirms that your file matches this release. If it differs, delete the download.
 2. Open the installer only if you trust the source and the checksum matches.
 3. Keep the default Program Files location or choose another folder.
 4. Open **Keep or Delete** from the desktop or Start menu.
@@ -127,19 +135,19 @@ To uninstall, open **Windows Settings → Apps → Installed apps**, select **Ke
 
 ### macOS (Apple silicon)
 
-1. Quit Keep or Delete if it's running. Download and open `Keep-or-Delete-2.5.7-arm64.dmg`.
+1. Quit Keep or Delete if it's running. Download and open `Keep-or-Delete-2.5.8-arm64.dmg`.
 2. Drag **Keep or Delete** into **Applications**. Choose **Replace** if you're updating.
 3. Open **Keep or Delete** from Applications. If macOS blocks it, follow the steps below.
 
 #### Mac opening warnings
 
-**“Keep or Delete is damaged and can’t be opened”** can indicate an incomplete or altered copy. Quit the app, download a fresh disk image from the official release, and run these commands in Terminal. They check the exact 2.5.7 download and open the disk image only if both checks pass.
+**“Keep or Delete is damaged and can’t be opened”** can indicate an incomplete or altered copy. Quit the app, download a fresh disk image from the official release, and run these commands in Terminal. They check the exact 2.5.8 download and open the disk image only if both checks pass.
 
 ```sh
 cd "$HOME/Downloads" &&
-printf '%s\n' 'eb78b116dd6018ed1d2b9b8af1a6dd0dc2c1a517066b324579612362ac62761a  Keep-or-Delete-2.5.7-arm64.dmg' | shasum -a 256 -c - &&
-hdiutil verify "Keep-or-Delete-2.5.7-arm64.dmg" &&
-open "Keep-or-Delete-2.5.7-arm64.dmg"
+printf '%s\n' 'e26ec39d7dd2531b6c9bb6cf68ec16025974a2e810033761a9c3cc06b477a15a  Keep-or-Delete-2.5.8-arm64.dmg' | shasum -a 256 -c - &&
+hdiutil verify "Keep-or-Delete-2.5.8-arm64.dmg" &&
+open "Keep-or-Delete-2.5.8-arm64.dmg"
 ```
 
 If either check fails, stop. Otherwise, drag the fresh copy into **Applications**, choose **Replace**, and try opening it again.
