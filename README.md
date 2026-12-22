@@ -9,7 +9,7 @@ Keep or Delete is a free photo and video organizer for Windows and macOS. Sort y
 | Windows 10 or 11 (x64) | [Windows installer · 421 MB](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-Setup-2.5.7.exe) | [SHA-256](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-Setup-2.5.7.exe.sha256) |
 | macOS on Apple silicon (M-series) | [Mac disk image · 418 MB](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-2.5.7-arm64.dmg) | [SHA-256](https://github.com/oneshhh/KeeporDelete/releases/download/v2.5.7/Keep-or-Delete-2.5.7-arm64.dmg.sha256) |
 
-Both installers are unsigned. The Mac app is not notarized. See the [installation instructions](#install) and [release notes](https://github.com/oneshhh/KeeporDelete/releases/tag/v2.5.7).
+Both installers are unsigned. The Mac app is not notarized. If you see a warning, read the [Windows download instructions](#windows) or [Mac troubleshooting steps](#mac-opening-warnings) before proceeding. [Read the release notes](https://github.com/oneshhh/KeeporDelete/releases/tag/v2.5.7).
 
 **Upgrading from 2.5.5 or earlier?** Download and install 2.5.7 manually once. After that, the app can notify you about new releases.
 
@@ -108,8 +108,16 @@ Keep or Delete provides a fast Keep/Delete workflow, a browsable Album, optional
 
 ### Windows
 
-1. Download `Keep-or-Delete-Setup-2.5.7.exe` from the links above.
-2. Open the installer and approve the Windows installation prompt.
+Your browser may flag the installer as **uncommonly downloaded**, or Microsoft Defender SmartScreen may show **Windows protected your PC**. This unsigned release can trigger a [reputation warning](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation). That warning alone doesn't mean the file contains malware. Download only from the official release linked above. If your antivirus reports a specific threat, stop and report it.
+
+1. Download `Keep-or-Delete-Setup-2.5.7.exe`. If you saved it to Downloads, you can check the file in PowerShell.
+
+   ```powershell
+   (Get-FileHash -Algorithm SHA256 "$HOME\Downloads\Keep-or-Delete-Setup-2.5.7.exe").Hash
+   ```
+
+   The result should be `D95C46C76A34018B165734EC0539797247B61AC2A58A9012348B20EB16F73515`. A match confirms that your file matches this release. If it differs, delete the download.
+2. Open the installer only if you trust the source and the checksum matches.
 3. Keep the default Program Files location or choose another folder.
 4. Open **Keep or Delete** from the desktop or Start menu.
 
@@ -121,7 +129,31 @@ To uninstall, open **Windows Settings → Apps → Installed apps**, select **Ke
 
 1. Quit Keep or Delete if it's running. Download and open `Keep-or-Delete-2.5.7-arm64.dmg`.
 2. Drag **Keep or Delete** into **Applications**. Choose **Replace** if you're updating.
-3. Open **Keep or Delete** from Applications. macOS may display a warning because the app is unsigned.
+3. Open **Keep or Delete** from Applications. If macOS blocks it, follow the steps below.
+
+#### Mac opening warnings
+
+**“Keep or Delete is damaged and can’t be opened”** can indicate an incomplete or altered copy. Quit the app, download a fresh disk image from the official release, and run these commands in Terminal. They check the exact 2.5.7 download and open the disk image only if both checks pass.
+
+```sh
+cd "$HOME/Downloads" &&
+printf '%s\n' 'eb78b116dd6018ed1d2b9b8af1a6dd0dc2c1a517066b324579612362ac62761a  Keep-or-Delete-2.5.7-arm64.dmg' | shasum -a 256 -c - &&
+hdiutil verify "Keep-or-Delete-2.5.7-arm64.dmg" &&
+open "Keep-or-Delete-2.5.7-arm64.dmg"
+```
+
+If either check fails, stop. Otherwise, drag the fresh copy into **Applications**, choose **Replace**, and try opening it again.
+
+**“Apple cannot verify” or “unidentified developer”** means macOS cannot verify the publisher. If you trust the verified download, use [Apple’s exception for this app](https://support.apple.com/en-us/102445). Try opening the app first, then open Privacy & Security with these Terminal commands.
+
+```sh
+open "/Applications/Keep or Delete.app"
+open "x-apple.systempreferences:com.apple.preference.security?Privacy"
+```
+
+In **System Settings → Privacy & Security**, scroll to **Security**. If **Open Anyway** appears for Keep or Delete, select it and confirm **Open**. Leave system-wide protections enabled.
+
+If the damaged-app message persists, macOS reports malware, or it says the app **will damage your computer**, stop and [report the exact message](https://github.com/oneshhh/KeeporDelete/issues). Include your macOS version and omit personal file paths.
 
 ## Privacy
 
